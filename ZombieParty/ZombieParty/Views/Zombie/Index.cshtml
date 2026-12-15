@@ -33,3 +33,33 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        // 1.Détecter le clic, sélectionne tous les éléments possédant la classe favorite et attend un clic.
+        $(".favorite").on("click", function () {
+
+            // 2.Récupérer l'élément cliqué
+            let baliseA = $(this);
+
+            // 3.Récupérer l'identifiant,.attr() permet de récupérer la valeur d'un attribut HTML.
+            let idZombie = baliseA.attr("id");
+
+            // 4.Appeler le contrôleur
+            $.post("/Zombie/Favorite", { "id": idZombie },
+                function (data) {
+
+                    // 5.Modifier la couleur,si le contrôleur retourne true, le cœur devient orange. Sinon, il devient foncé.
+                    if (data) {
+                        baliseA.removeClass("text-dark");
+                        baliseA.addClass("text-primary");
+                    }
+                    else {
+                        baliseA.removeClass("text-primary");
+                        baliseA.addClass("text-dark");
+                    }
+
+                });
+        });
+    </script>
+}
