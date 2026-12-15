@@ -209,6 +209,7 @@ namespace ZombieParty.Controllers
                 return NotFound($"Could not find zombie with id: {id}");
             }
 
+
             return PartialView("_ZombieDetails", zombie);
         }
     }
