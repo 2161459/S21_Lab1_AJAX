@@ -177,6 +177,8 @@ namespace ZombieParty.Controllers
 
             return View(zombieVM);
         }
+        //J'utilise ici les noms _serviceZ et _baseDonnees fournis dans ton laboratoire.
+        //Si tes services ou ton DbContext portent d'autres noms, tu devras les adapter.
         [HttpPost]
         public async Task<IActionResult> Favorite(int id)
         {
@@ -197,8 +199,19 @@ namespace ZombieParty.Controllers
 
             return Json(zombie.IsFavorite);
         }
+        //Ajouter l'action Details
+        public async Task<IActionResult> Details(int id)
+        {
+            Zombie zombie = await _serviceZ.GetByIdAsync(id);
+
+            if (zombie == null)
+            {
+                return NotFound($"Could not find zombie with id: {id}");
+            }
+
+            return PartialView("_ZombieDetails", zombie);
+        }
     }
-    //J'utilise ici les noms _serviceZ et _baseDonnees fournis dans ton laboratoire.
-    //Si tes services ou ton DbContext portent d'autres noms, tu devras les adapter.
+    
 }
 
