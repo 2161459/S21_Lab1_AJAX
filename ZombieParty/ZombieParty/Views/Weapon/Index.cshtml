@@ -42,7 +42,7 @@
     <tbody>
         @foreach (var item in Model)
         {
-            <tr class="WeaponList">
+            <tr class="WeaponList"> @* Avoir ca *@
                 <td>
                     @Html.DisplayFor(modelItem => item.Name)
                 </td>
@@ -76,3 +76,15 @@
         }
     </tbody>
 </table>
+
+@section Scripts {
+    <script>
+        $("tr.WeaponList") /* Sélectionne toutes les balises tr qui possèdent la classe WeaponList. */
+            .on("mouseenter", function () { /* Déclenche une fonction lorsque la souris entre dans une ligne. */
+                $(this).addClass("highlight"); /* Ajoute la classe highlight uniquement à la ligne sur laquelle la souris se trouve. */
+            })
+            .on("mouseleave", function () { /* Enlève la classe lorsque la souris quitte la ligne. */
+                $(this).removeClass("highlight");
+            });
+    </script>
+}
