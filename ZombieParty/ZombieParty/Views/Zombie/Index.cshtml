@@ -36,6 +36,9 @@
 
 @section Scripts {
     <script>
+
+        // FAVORIS
+
         // 1.Détecter le clic, sélectionne tous les éléments possédant la classe favorite et attend un clic.
         $(".favorite").on("click", function () {
 
@@ -58,6 +61,29 @@
                         baliseA.removeClass("text-primary");
                         baliseA.addClass("text-dark");
                     }
+
+                });
+        });
+
+        // DETAILS
+
+        //Détecte un clic sur un bouton Details.
+         $(".detail-btn").on("click", function () {
+
+            //Récupère le bouton cliqué.
+            let btn = $(this);
+            //Récupère l'identifiant du zombie.
+            let idZombie = btn.attr("id");
+
+            //Appelle l'action Details du contrôleur en utilisant AJAX.
+            $.get("/Zombie/Details", { "id": idZombie },
+
+            //Récupère le résultat retourné par le contrôleur.
+                function (data) {
+            //Sélectionne l'élément ayant l'identifiant content à l'intérieur du modal showmodal et remplace son contenu HTML.
+                    $("#showmodal #content").html(data);
+
+                    $("#showmodal").modal("show");
 
                 });
         });
