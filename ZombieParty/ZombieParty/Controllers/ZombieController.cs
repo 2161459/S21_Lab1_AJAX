@@ -177,5 +177,28 @@ namespace ZombieParty.Controllers
 
             return View(zombieVM);
         }
+        [HttpPost]
+        public async Task<IActionResult> Favorite(int id)
+        {
+            //Va chercher le zombie dans la base de données en utilisant le service.
+            Zombie zombie = await _serviceZ.GetByIdAsync(id);
+
+            //Vérifie si le zombie existe.
+            if (zombie == null)
+            {
+                return NotFound($"Could not find zombie with id: {id}");
+            }
+
+            zombie.IsFavorite = !zombie.IsFavorite;
+
+            //Enregistre la modification dans la base de données.
+            _baseDonnees.Update(zombie);
+            await _baseDonnees.SaveChangesAsync();
+
+            return Json(zombie.IsFavorite);
+        }
     }
+    //J'utilise ici les noms _serviceZ et _baseDonnees fournis dans ton laboratoire.
+    //Si tes services ou ton DbContext portent d'autres noms, tu devras les adapter.
 }
+
