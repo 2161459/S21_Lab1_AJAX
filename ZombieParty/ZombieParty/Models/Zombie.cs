@@ -1,7 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-using System.ComponentModel.DataAnnotations;
+﻿using Humanizer;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ZombieParty.Models
 {
@@ -39,5 +40,10 @@ namespace ZombieParty.Models
         [Display(Name = "HuntingLogs")]
         [ValidateNever] 
         public virtual List<HuntingLog> HuntingLogs { get; set; }
+
+        public bool IsFavorite { get; set; }
+        //Chaque zombie doit maintenant pouvoir enregistrer son état :
+        //true : le zombie est un favori.
+        //false : le zombie n'est pas un favori.
     }
 }
